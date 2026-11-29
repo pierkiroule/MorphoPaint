@@ -1,4 +1,4 @@
-# MorphoPaint•° v0.3
+# MorphoPaint•° v0.4
 Quand la peinture se métamorphose en résonance.
 
 Stop-motion organique, dessin du changement et squiggle vivant. React + Vite, sans compte ni IA, local. Conception Pierre-Henri Garnier.
@@ -13,3 +13,5 @@ npm install / npm run dev / npm test / npm run build.
 Limites : correspondances automatiques heuristiques, pas d’optical flow dense ni de compréhension sémantique des images. Le rendu dépend des images et des guides. Repli explicite sur fondu en absence de WebGL. Les ancrages agissent comme contraintes locales, pas une garantie de conservation exacte du pixel. Les dessins restent en mémoire avant mémorisation. Les anciennes créations v0.1 restent téléchargeables mais non éditables. Aucun usage clinique validé ni interprétation automatique des productions. Tests sur appareils réels nécessaires.
 
 UX : cibles tactiles de 44–52 px, choix progressifs, palette compacte, timeline centrée sur l’image active, commandes essentielles proches du pouce, options en panneau modal. Le mode guidé reste facultatif. Aucun test utilisateur formel réalisé.
+
+V0.4: Magie/Atelier, timeline départ/arrivée et insertion, double pelure, capture d'instant, matières procédurales, objets texte/pictogrammes éditables, tracés animés, bulles FX, variantes déterministes, audio local par enveloppes de bandes, export avec piste audio selon encodeur. Les objets dupliqués avec identifiant commun interpolent position et taille; les autres se fondent. Pas de génération sémantique ni simulation physique complète. La piste audio est tronquée à la durée du film. Stockage IndexedDB non chiffré par l'application. Tests sur appareils réels nécessaires.
