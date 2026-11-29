@@ -12,5 +12,5 @@ export function nextStep(mode,idx,count){return mode==='change'&&count>1?{at:Mat
 export const timelineVisible=(intent,count,advanced,expanded)=>intent.timeline||count>1||advanced||expanded;
 
 // Three public entry points; older modes remain available to saved projects.
-export const HOME_INTENTIONS=[{...INTENTIONS[0],detail:'Un dessin à deux, chacun son tour.'},{...INTENTIONS[1],detail:'D’aujourd’hui à demain, pas à pas.'},{...INTENTIONS[5],name:'Créer librement',detail:'Dessiner, transformer, faire vivre.',slots:['paint','fx','lasso','transmute']}];
+export const HOME_INTENTIONS=[{...INTENTIONS[0],detail:'Un dessin à deux, chacun son tour.'},{...INTENTIONS[1],detail:'D’aujourd’hui à demain, pas à pas.'},{...INTENTIONS[5],name:'Créer librement',detail:'Dessiner, transformer, faire vivre.',slots:['paint','flow','lasso','transmute']}];
 export const homeIntentFor=id=>HOME_INTENTIONS.find(x=>x.id===id)||HOME_INTENTIONS[2];

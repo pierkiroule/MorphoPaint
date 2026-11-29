@@ -5,7 +5,7 @@ export const blank=(w=864,h=1080)=>{const c=document.createElement('canvas');c.w
 export function contain(c,im){const g=c.getContext('2d'),s=Math.min(c.width/im.width,c.height/im.height);g.fillStyle='#faf8f1';g.fillRect(0,0,c.width,c.height);g.drawImage(im,(c.width-im.width*s)/2,(c.height-im.height*s)/2,im.width*s,im.height*s)}
 export function load(url){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('Image illisible'));im.src=url})}
 export async function fromUrl(url){const im=await load(url),c=blank();contain(c,im);return c}
-export const makeFrame=(img,name='')=>({id:crypto.randomUUID(),name,img,motion:{arrows:[],anchors:[]},layers:emptyLayers(),composition:createComposition(),locked:false,revision:0});
+export const makeFrame=(img,name='')=>({id:crypto.randomUUID(),name,img,motion:{arrows:[],anchors:[],flows:[]},layers:emptyLayers(),composition:createComposition(),locked:false,revision:0});
 export function serialize(frames,guides,title){return {version:5,title,frames:frames.map(f=>({id:f.id,name:f.name,url:f.img.toDataURL('image/png'),motion:f.motion,locked:!!f.locked,layers:cloneLayers(f.layers),composition:encodeComposition(f.composition)})),guides}}
 export async function hydrate(project){return Promise.all(project.frames.map(async f=>{const item={...f,img:await fromUrl(f.url),layers:cloneLayers(f.layers),composition:await decodeComposition(f.composition,load),revision:0};rebuild(item);return item}))}
 const features=new WeakMap();
