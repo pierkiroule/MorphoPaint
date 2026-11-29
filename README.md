@@ -39,3 +39,5 @@ Beta.6: Flow uses a cached dense tangent field, GPU backward integration with tw
 
 ## Morphoo Essential — beta.8
 Three gestures: Paint (water, ink, pastel, eraser, import and contextual lasso), Flow (directional motion, freeze, erase, speed/intensity/width), Morph (direct film preview with automatic hybrid gesture/raster rendering). Secondary effect creation, symbols, text, transmodal tools, independent living brush and microphone are not exposed. Existing rendering/storage modules remain for old projects. Layers, onion skin, optional music, capture, surprise, export retained.
+
+Beta.9: four directly selectable living materials, custom color picker and inline size/opacity. Automatic pigment-local current field combines with manual Flow and freeze masks in editor and film. The GPU path uses the existing cyclic advection shader. Legacy Canvas2D fallback retains manual flows only; intrinsic GPU motion requires WebGL. Static raster source retained for erasure, history and replay.
