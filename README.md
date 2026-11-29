@@ -34,3 +34,5 @@ Flow beta.3: freehand paths, local mesh warp, pins, selection and deletion, stre
 
 ## Morphoo•° — Le pinceau vivant !
 Beta.5 opens directly on the canvas. Three persistent tools: Paint, Flow, Morph. Paint settings group eraser, lasso, import, living brush and pigments; Flow retains freehand vector brushes and freeze masks; Morph groups local effects, transmodal conversions and film variations. Existing storage and project format are retained. No microphone UI. Existing CPU flow mesh and GPU morphing renderer retained, no claim of new GPU flow implementation.
+
+Beta.6: Flow uses a cached dense tangent field, GPU backward integration with two phase crossfade, soft freeze masks, interpolation of keyframe fields. Existing Canvas2D mesh fallback retained. Onion ghosts are paper-transparent, color coded, cached by frame revision, drawn after motion in editor only, visible during drawing, independently toggleable. No claim of Motionleap parity; optical flow/occlusion reconstruction not implemented.
