@@ -1,4 +1,4 @@
-# MorphoPaint•° v0.2
+# MorphoPaint•° v0.3
 Quand la peinture se métamorphose en résonance.
 
 Stop-motion organique, dessin du changement et squiggle vivant. React + Vite, sans compte ni IA, local. Conception Pierre-Henri Garnier.
@@ -11,3 +11,5 @@ Stop-motion organique, dessin du changement et squiggle vivant. React + Vite, sa
 npm install / npm run dev / npm test / npm run build.
 
 Limites : correspondances automatiques heuristiques, pas d’optical flow dense ni de compréhension sémantique des images. Le rendu dépend des images et des guides. Repli explicite sur fondu en absence de WebGL. Les ancrages agissent comme contraintes locales, pas une garantie de conservation exacte du pixel. Les dessins restent en mémoire avant mémorisation. Les anciennes créations v0.1 restent téléchargeables mais non éditables. Aucun usage clinique validé ni interprétation automatique des productions. Tests sur appareils réels nécessaires.
+
+UX : cibles tactiles de 44–52 px, choix progressifs, palette compacte, timeline centrée sur l’image active, commandes essentielles proches du pouce, options en panneau modal. Le mode guidé reste facultatif. Aucun test utilisateur formel réalisé.
