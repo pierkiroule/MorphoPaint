@@ -1,0 +1,3 @@
+const db=()=>new Promise((resolve,reject)=>{const r=indexedDB.open('MorphoPaint',1);r.onupgradeneeded=()=>r.result.createObjectStore('works',{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+async function run(mode,fn){const d=await db();try{return await new Promise((resolve,reject)=>{const t=d.transaction('works',mode),r=fn(t.objectStore('works'));t.oncomplete=()=>resolve(r.result);t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error)})}finally{d.close()}}
+export const list=()=>run('readonly',s=>s.getAll());export const save=work=>run('readwrite',s=>s.put(work));export const remove=id=>run('readwrite',s=>s.delete(id));
