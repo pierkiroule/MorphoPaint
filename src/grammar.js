@@ -1,0 +1,5 @@
+// Small local procedural grammar. Seeded variants remain reproducible; no inference service.
+export const STYLES=[['organic','Organique'],['breathe','Respiration'],['current','Courants'],['bloom','Éclosion']];
+export function partition(seed=0,style='organic',distance=0){const n=((seed%997)+997)%997;const v=(Math.sin(n*127.1+7)*43758.5453)%1;const r=Math.abs(v),styleIndex=Math.max(0,STYLES.findIndex(s=>s[0]===style));return{amount:Math.min(.98,[.62,.38,.85,.77][styleIndex]+r*.16+distance*.12),phase:r*6.28,frequency:[.8,.45,1.3,.65][styleIndex],curve:[1,1.3,.85,1.1][styleIndex],flow:[.65,.35,.9,.55][styleIndex]}}
+export const totalFor=(count,hold=1.2,transition=4.2)=>count===1?8:Math.max(0,(count-1)*(hold+transition)+hold);
+export function locate(time,count,hold=1.2,transition=4.2){const total=totalFor(count,hold,transition),p=Math.max(0,Math.min(total,time)),a=Math.max(0,Math.min(count-1,Math.floor(p/(hold+transition)))),b=Math.min(count-1,a+1);return{a,b,raw:a===b?0:Math.max(0,Math.min(1,(p-a*(hold+transition)-hold)/transition)),total}}

@@ -1,18 +1,21 @@
-# MorphoPaint•°
+# MorphoPaint•° v0.6
 Quand la peinture se métamorphose en résonance.
 
-MVP React + Vite, local, sans IA ni compte. Conception Pierre-Henri Garnier.
+Stop-motion organique, dessin du changement et squiggle vivant. React + Vite, sans compte ni IA, local. Conception Pierre-Henri Garnier.
 
-- Peinture procédurale par transport de pigments, humidité, diffusion, ancrage et granulation.
-- 5 outils tactiles, 5 palettes, annulation et suspension du temps.
-- Escales (16 maximum), pelure facultative et film en boucle.
-- Export vidéo 864 × 1080 en temps réel (MP4 ou WebM selon navigateur), Mémo IndexedDB, PWA hors ligne après installation du cache.
+- Quatre invitations facultatives, une interface universelle.
+- 20 images clés, dessin encre/lavis/pastel, gomme, import, duplication, insertion, réorganisation, pelure et annulation.
+- Moteur WebGL issu de Morpho : correspondances automatiques de points, lignes homologues, MLS, flux, ancrages, couleur OKLab, déformations multiscales.
+- Lecture linéaire, aperçu flottant des gestes, export 864 × 1080 MP4/WebM selon navigateur, Mémo IndexedDB, PWA.
 
-```sh
-npm install
-npm run dev
-npm test
-npm run build
-```
+npm install / npm run dev / npm test / npm run build.
 
-MVP : simulation CPU sur grille 180 × 225 interpolée, non simulation physique complète. Film par fondus progressifs et déplacement doux, pas encore de correspondances de formes comme le moteur Morpho original. Pas de musique dans cette première version. La performance et le rendu doivent être validés sur appareil réel. L'export nécessite un navigateur compatible MediaRecorder et de rester au premier plan. Les escales sont en mémoire jusqu'à mémorisation dans Mémo.
+Limites : correspondances automatiques heuristiques, pas d’optical flow dense ni de compréhension sémantique des images. Le rendu dépend des images et des guides. Repli explicite sur fondu en absence de WebGL. Les ancrages agissent comme contraintes locales, pas une garantie de conservation exacte du pixel. Les dessins restent en mémoire avant mémorisation. Les anciennes créations v0.1 restent téléchargeables mais non éditables. Aucun usage clinique validé ni interprétation automatique des productions. Tests sur appareils réels nécessaires.
+
+UX : cibles tactiles de 44–52 px, choix progressifs, palette compacte, timeline centrée sur l’image active, commandes essentielles proches du pouce, options en panneau modal. Le mode guidé reste facultatif. Aucun test utilisateur formel réalisé.
+
+V0.4: Magie/Atelier, timeline départ/arrivée et insertion, double pelure, capture d'instant, matières procédurales, objets texte/pictogrammes éditables, tracés animés, bulles FX, variantes déterministes, audio local par enveloppes de bandes, export avec piste audio selon encodeur. Les objets dupliqués avec identifiant commun interpolent position et taille; les autres se fondent. Pas de génération sémantique ni simulation physique complète. La piste audio est tronquée à la durée du film. Stockage IndexedDB non chiffré par l'application. Tests sur appareils réels nécessaires.
+
+Trousse 3–6 outils, 4 préréglages, positions stables, verrouillage local, commandes contextuelles, grandes commandes, préférence mouvement réduit, focus visible et dessin au clavier. Le guidage graphique reste dépendant du geste; audit WCAG et tests utilisateurs non réalisés.
+
+V0.6: menu image clé, duplication, insertion avant/après, déplacement, suppression avec confirmation, verrouillage, historique chronologique borné à 18 actions, annuler/refaire, lasso libre ou rectangle accessible au clavier, presse-papiers local inter-images, couper/effacer/dupliquer, transformation flottante et propagation à l'image suivante. Le lasso sélectionne le raster de base (dessin/import), pas les calques vivants; les transformations sont appliquées à la validation. Le verrouillage évite les gestes accidentels, pas un contrôle d'accès. Tests graphiques sur appareil nécessaires.
