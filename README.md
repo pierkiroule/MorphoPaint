@@ -1,4 +1,4 @@
-# MorphoPaint•° v0.6
+# MorphoPaint•° v0.7
 Quand la peinture se métamorphose en résonance.
 
 Stop-motion organique, dessin du changement et squiggle vivant. React + Vite, sans compte ni IA, local. Conception Pierre-Henri Garnier.
@@ -19,3 +19,5 @@ V0.4: Magie/Atelier, timeline départ/arrivée et insertion, double pelure, capt
 Trousse 3–6 outils, 4 préréglages, positions stables, verrouillage local, commandes contextuelles, grandes commandes, préférence mouvement réduit, focus visible et dessin au clavier. Le guidage graphique reste dépendant du geste; audit WCAG et tests utilisateurs non réalisés.
 
 V0.6: menu image clé, duplication, insertion avant/après, déplacement, suppression avec confirmation, verrouillage, historique chronologique borné à 18 actions, annuler/refaire, lasso libre ou rectangle accessible au clavier, presse-papiers local inter-images, couper/effacer/dupliquer, transformation flottante et propagation à l'image suivante. Le lasso sélectionne le raster de base (dessin/import), pas les calques vivants; les transformations sont appliquées à la validation. Le verrouillage évite les gestes accidentels, pas un contrôle d'accès. Tests graphiques sur appareil nécessaires.
+
+0.7 — six intentions, trousses contextuelles, accès à tous les outils sans modifier la trousse en mode avancé, toile unique dépliable, relais par duplication en squiggle, deux états initiaux pour le changement. Les créations existantes restent compatibles; changer d'intention ne réinitialise pas les images. Le moteur de rendu et le format des images clés restent inchangés.
