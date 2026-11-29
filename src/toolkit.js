@@ -1,4 +1,4 @@
-export const TOOLS=[['paint','✎','Peindre'],['fx','✦','Magie'],['symbol','☺','Pictos'],['erase','⌫','Gomme'],['text','Aa','Mots'],['animate','∿','Animer'],['import','▧','Image'],['sound','♫','Son'],['move','↔','Déplacer'],['guide','∿','Relier'],['flow','↗','Orienter'],['anchor','⊕','Ancrer'],['lasso','◌','Lasso'],['options','☷','Options']];
+export const TOOLS=[['paint','✎','Peindre'],['fx','✦','Magie'],['symbol','☺','Pictos'],['erase','⌫','Gomme'],['text','Aa','Mots'],['animate','∿','Animer'],['import','▧','Image'],['camera','◎','Photo'],['layers','▱','Calques'],['sound','♫','Son'],['move','↔','Déplacer'],['guide','∿','Relier'],['flow','↗','Orienter'],['anchor','⊕','Ancrer'],['lasso','◌','Lasso'],['options','☷','Options']];
 export const PRESETS=[['Petit artiste',['paint','fx','symbol','erase']],['Dessin du changement',['paint','import','text','symbol']],['Peinture vivante',['paint','animate','fx','sound']],['Atelier expert',['paint','animate','guide','flow','anchor','fx']]];
 export const DEFAULT={slots:PRESETS[0][1],locked:false,large:false,reduced:false};
 const valid=new Set(TOOLS.map(t=>t[0]));

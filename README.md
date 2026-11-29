@@ -1,4 +1,4 @@
-# MorphoPaint•° v0.7
+# MorphoPaint•° v0.8
 Quand la peinture se métamorphose en résonance.
 
 Stop-motion organique, dessin du changement et squiggle vivant. React + Vite, sans compte ni IA, local. Conception Pierre-Henri Garnier.
@@ -21,3 +21,7 @@ Trousse 3–6 outils, 4 préréglages, positions stables, verrouillage local, co
 V0.6: menu image clé, duplication, insertion avant/après, déplacement, suppression avec confirmation, verrouillage, historique chronologique borné à 18 actions, annuler/refaire, lasso libre ou rectangle accessible au clavier, presse-papiers local inter-images, couper/effacer/dupliquer, transformation flottante et propagation à l'image suivante. Le lasso sélectionne le raster de base (dessin/import), pas les calques vivants; les transformations sont appliquées à la validation. Le verrouillage évite les gestes accidentels, pas un contrôle d'accès. Tests graphiques sur appareil nécessaires.
 
 0.7 — six intentions, trousses contextuelles, accès à tous les outils sans modifier la trousse en mode avancé, toile unique dépliable, relais par duplication en squiggle, deux états initiaux pour le changement. Les créations existantes restent compatibles; changer d'intention ne réinitialise pas les images. Le moteur de rendu et le format des images clés restent inchangés.
+
+0.8 — composition raster: dessin transparent indépendant, jusqu'à cinq images ou photos par étape, ordre, opacité, visibilité, taille, orientation et position. Le morphing actuel utilise le composite raster calculé. Les anciennes créations restent lisibles; à la première opération de calque, leur raster est conservé comme image existante. Le lasso coupe/efface les pixels des calques visibles, et le presse-papiers colle dans le dessin. Sauvegarde version 5, historique et duplication des calques. La caméra utilise le sélecteur système, selon appareil. Les couches vivantes existantes restent distinctes. Pas encore de morphing spécialisé par calque.
+
+Optimisation : historique du dessin sans copie redondante du composite; les images sont partagées en lecture et copiées lors d'une opération pixel destructive (copy-on-write). Les changements continus de curseur sont regroupés. Les anciennes images aplaties restent des calques raster uniques, non décomposables automatiquement.

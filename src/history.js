@@ -1,4 +1,5 @@
+import{cloneComposition,rebuild}from'./composition.js';
 // Bounded chronological history. Only edited frame pixels are copied; timeline operations retain frame references.
 export class History{constructor(limit=18){this.limit=limit;this.past=[];this.future=[]}push(entry){this.past.push(entry);if(this.past.length>this.limit)this.past.shift();this.future=[]}undo(apply){const x=this.past.pop();if(!x)return false;this.future.push(apply(x));return true}redo(apply){const x=this.future.pop();if(!x)return false;this.past.push(apply(x));return true}clear(){this.past=[];this.future=[]}}
-export function frameSnapshot(f){return{type:'frame',id:f.id,pixels:f.img.getContext('2d').getImageData(0,0,f.img.width,f.img.height),layers:structuredClone(f.layers),motion:structuredClone(f.motion),locked:!!f.locked}}
-export function restoreFrame(f,s){const reverse=frameSnapshot(f);f.img.getContext('2d').putImageData(s.pixels,0,0);f.layers=s.layers;f.motion=s.motion;f.locked=s.locked;f.revision++;return reverse}
+export function frameSnapshot(f){return{type:'frame',id:f.id,composition:cloneComposition(f.composition),pixels:f.composition?null:f.img.getContext('2d').getImageData(0,0,f.img.width,f.img.height),layers:structuredClone(f.layers),motion:structuredClone(f.motion),locked:!!f.locked}}
+export function restoreFrame(f,s){const reverse=frameSnapshot(f);f.composition=s.composition;if(s.pixels)f.img.getContext('2d').putImageData(s.pixels,0,0);else rebuild(f);f.layers=s.layers;f.motion=s.motion;f.locked=s.locked;f.revision++;return reverse}
