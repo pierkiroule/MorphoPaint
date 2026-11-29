@@ -1,0 +1,12 @@
+export const TOOLS=[['paint','✎','Peindre'],['fx','✦','Magie'],['symbol','☺','Pictos'],['erase','⌫','Gomme'],['text','Aa','Mots'],['animate','∿','Animer'],['import','▧','Image'],['sound','♫','Son'],['move','↔','Déplacer'],['guide','∿','Relier'],['flow','↗','Orienter'],['anchor','⊕','Ancrer'],['options','☷','Options']];
+export const PRESETS=[['Petit artiste',['paint','fx','symbol','erase']],['Dessin du changement',['paint','import','text','symbol']],['Peinture vivante',['paint','animate','fx','sound']],['Atelier expert',['paint','animate','guide','flow','anchor','fx']]];
+export const DEFAULT={slots:PRESETS[0][1],locked:false,large:false,reduced:false};
+const valid=new Set(TOOLS.map(t=>t[0]));
+export function normalize(raw){const slots=[...new Set(Array.isArray(raw?.slots)?raw.slots.filter(x=>valid.has(x)):DEFAULT.slots)].slice(0,6);for(const id of DEFAULT.slots)if(slots.length<3&&!slots.includes(id))slots.push(id);return{slots,locked:!!raw?.locked,large:!!raw?.large,reduced:!!raw?.reduced}}
+export function resize(raw,n){const s=normalize(raw);if(s.locked)return s;n=Math.max(3,Math.min(6,Math.round(n)||4));const slots=s.slots.slice(0,n);for(const [id]of TOOLS)if(slots.length<n&&!slots.includes(id))slots.push(id);return{...s,slots}}
+export function replace(raw,i,id){const s=normalize(raw);if(s.locked||!valid.has(id)||i<0||i>=s.slots.length)return s;const slots=[...s.slots],old=slots[i],j=slots.indexOf(id);slots[i]=id;if(j!==-1&&j!==i)slots[j]=old;return{...s,slots}}
+export function preset(raw,name){const s=normalize(raw),p=PRESETS.find(x=>x[0]===name);return s.locked||!p?s:{...s,slots:[...p[1]]}}
+export function readKit(){try{const raw=localStorage.getItem('morphopaint-kit');return raw?normalize(JSON.parse(raw)):{...DEFAULT,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches}}catch{return DEFAULT}}
+export function writeKit(s){try{localStorage.setItem('morphopaint-kit',JSON.stringify(normalize(s)))}catch{}}
+export const colorNames=['Bleu nuit','Bleu océan','Vert sauge','Ocre doré','Rose','Violet','Rouge'];
+export const moodNames=['Soleil','Pluie','Orage','Tourbillon','Arc-en-ciel','Neige','Pousse','Arbre','Cactus','Feuilles','Papillon','Coquillage','Boussole','Porte','Échelle','Pont','Montagne','Ancre','Sourire','Tristesse','Colère','Peur','Silence','Affection','Feu','Goutte','Pierre','Plume','Bulles','Puzzle'];

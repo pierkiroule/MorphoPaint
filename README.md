@@ -1,4 +1,4 @@
-# MorphoPaint•° v0.4
+# MorphoPaint•° v0.5
 Quand la peinture se métamorphose en résonance.
 
 Stop-motion organique, dessin du changement et squiggle vivant. React + Vite, sans compte ni IA, local. Conception Pierre-Henri Garnier.
@@ -15,3 +15,5 @@ Limites : correspondances automatiques heuristiques, pas d’optical flow dense 
 UX : cibles tactiles de 44–52 px, choix progressifs, palette compacte, timeline centrée sur l’image active, commandes essentielles proches du pouce, options en panneau modal. Le mode guidé reste facultatif. Aucun test utilisateur formel réalisé.
 
 V0.4: Magie/Atelier, timeline départ/arrivée et insertion, double pelure, capture d'instant, matières procédurales, objets texte/pictogrammes éditables, tracés animés, bulles FX, variantes déterministes, audio local par enveloppes de bandes, export avec piste audio selon encodeur. Les objets dupliqués avec identifiant commun interpolent position et taille; les autres se fondent. Pas de génération sémantique ni simulation physique complète. La piste audio est tronquée à la durée du film. Stockage IndexedDB non chiffré par l'application. Tests sur appareils réels nécessaires.
+
+Trousse 3–6 outils, 4 préréglages, positions stables, verrouillage local, commandes contextuelles, grandes commandes, préférence mouvement réduit, focus visible et dessin au clavier. Le guidage graphique reste dépendant du geste; audit WCAG et tests utilisateurs non réalisés.
