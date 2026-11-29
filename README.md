@@ -31,3 +31,6 @@ Optimisation : historique du dessin sans copie redondante du composite; les imag
 Canvas measured with ResizeObserver, project menu, common sound-driven displacement field for all rendered ingredients, playback while painting, and explicit local preference reset. On small landscape screens the timeline and toolbar occupy a side column to keep the canvas usable. The image-to-image core is still the existing WebGL composite renderer, not independent semantic morphing per material.
 
 Flow beta.3: freehand paths, local mesh warp, pins, selection and deletion, strength/radius/speed, keyboard drawing, keyframe blending and export. Up to 24 flows per frame. Flow is a reversible oscillating warp (not optical flow or material advection); loop mode uses a pulsating tangent field. Existing guided morphing remains separate. Touch and performance must be tested on device.
+
+## Morphoo•° — Le pinceau vivant !
+Beta.5 opens directly on the canvas. Three persistent tools: Paint, Flow, Morph. Paint settings group eraser, lasso, import, living brush and pigments; Flow retains freehand vector brushes and freeze masks; Morph groups local effects, transmodal conversions and film variations. Existing storage and project format are retained. No microphone UI. Existing CPU flow mesh and GPU morphing renderer retained, no claim of new GPU flow implementation.
